@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Dashboard{% endblock %}</title>
+
+    <link href="/sb-admin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="/sb-admin/css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        .bg-gradient-orange {
+            background-color: #fd7e14;
+            background-image: linear-gradient(180deg, #fd7e14 10%, #d86200 100%);
+            background-size: cover;
+        }
+        .btn-primary, .bg-primary {
+            background-color: #fd7e14 !important;
+            border-color: #fd7e14 !important;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #d86200 !important;
+            border-color: #d86200 !important;
+        }
+        .text-primary {
+            color: #fd7e14 !important;
+        }
+        .border-left-primary {
+            border-left: .25rem solid #fd7e14 !important;
+        }
+        .sidebar-dark .nav-item.active .nav-link,
+        .sidebar-dark .nav-item.active .nav-link i {
+            color: #fff !important;
+            font-weight: 700;
+        }
+        /* Custom scrollbar to match */
+        ::-webkit-scrollbar-thumb {
+            background: #fd7e14;
+        }
+        .page-item.active .page-link {
+            background-color: #fd7e14 !important;
+            border-color: #fd7e14 !important;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        {% include 'layouts/_sidebar.html.twig' %}
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content">
+
+                {% include 'layouts/_topbar.html.twig' %}
+
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    {% block body %}{% endblock %}
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+
+            {% include 'layouts/_footer.html.twig' %}
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    {% include 'layouts/_logout_modal.html.twig' %}
+
+    <script src="/sb-admin/vendor/jquery/jquery.min.js"></script>
+    <script src="/sb-admin/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/sb-admin/vendor/jquery-easing/jquery.easing.min.js"></script>
+    <script src="/sb-admin/js/sb-admin-2.min.js"></script>
+</body>
+</html>

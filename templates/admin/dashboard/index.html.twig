@@ -1,0 +1,230 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - Administration{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .card {
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+        }
+        .border-left-primary { border-left: .25rem solid #fd7e14!important; }
+        .text-primary { color: #fd7e14!important; }
+        .btn-primary { background-color: #fd7e14; border-color: #fd7e14; }
+        .btn-primary:hover { background-color: #d86200; border-color: #d86200; }
+        
+        .badge {
+            padding: 0.5em 1em;
+            font-weight: 600;
+        }
+        
+        .table thead th {
+            border-top: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05rem;
+            color: #b7c1d1;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Dashboard Admin</h1>
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+
+        <!-- Utilisateurs Card -->
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Utilisateurs</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_users }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admins Card -->
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Admins</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_admins }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-shield fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chambres Card -->
+        <div class="col-xl-2 col-md-4 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Chambres</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_chambres }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-bed fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservations Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Réservations</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_reservations }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commentaires Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-danger shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">
+                                Commentaires</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_commentaires }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-comments fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Content Row -->
+    <div class="row">
+        <!-- Recent Reservations -->
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Réservations Récentes</h6>
+                    <a href="{{ path('admin_reservation_index') }}" class="btn btn-sm btn-link">Voir tout</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered" width="100%" cellspacing="0">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Chambre</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for res in recent_reservations %}
+                                    <tr>
+                                        <td>{{ res.user.nom }} {{ res.user.prenom }}</td>
+                                        <td>{{ res.chambre ? res.chambre.nom : 'Supprimée' }}</td>
+                                        <td>
+                                            {% if res.statut == 'Acceptée' %}
+                                                <span class="badge badge-success">{{ res.statut }}</span>
+                                            {% elseif res.statut == 'Refusée' %}
+                                                <span class="badge badge-danger">{{ res.statut }}</span>
+                                            {% else %}
+                                                <span class="badge badge-warning">{{ res.statut }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if res.statut == 'En attente' %}
+                                                <div class="btn-group" role="group">
+                                                    <form method="post" action="{{ path('admin_reservation_approve', {'id': res.id}) }}" class="mr-1" onsubmit="return confirm('Accepter cette réservation ?');">
+                                                        <input type="hidden" name="_token" value="{{ csrf_token('approve' ~ res.id) }}">
+                                                        <button class="btn btn-sm btn-success" title="Accepter"><i class="fas fa-check"></i></button>
+                                                    </form>
+                                                    <form method="post" action="{{ path('admin_reservation_reject', {'id': res.id}) }}" onsubmit="return confirm('Refuser cette réservation ?');">
+                                                        <input type="hidden" name="_token" value="{{ csrf_token('reject' ~ res.id) }}">
+                                                        <button class="btn btn-sm btn-danger" title="Refuser"><i class="fas fa-times"></i></button>
+                                                    </form>
+                                                </div>
+                                            {% else %}
+                                                <span class="text-muted small">Aucune action</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">Aucune réservation</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Actions Rapides</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <a href="{{ path('admin_chambre_index') }}" class="btn btn-primary btn-block">
+                            <i class="fas fa-list mr-2"></i> Liste des chambres
+                        </a>
+                        <a href="{{ path('admin_chambre_new') }}" class="btn btn-outline-primary btn-block btn-sm">
+                            <i class="fas fa-plus mr-2"></i> Ajouter une chambre
+                        </a>
+                    </div>
+                    <div class="mb-3">
+                        <a href="{{ path('admin_user_index', {'role': 'client'}) }}" class="btn btn-success btn-block">
+                            <i class="fas fa-users mr-2"></i> Liste des clients
+                        </a>
+                        <a href="{{ path('admin_user_new') }}" class="btn btn-outline-success btn-block btn-sm">
+                            <i class="fas fa-user-plus mr-2"></i> Ajouter un utilisateur
+                        </a>
+                    </div>
+                    <div>
+                        <a href="{{ path('admin_reservation_index') }}" class="btn btn-info btn-block">
+                            <i class="fas fa-calendar-check mr-2"></i> Gérer les réservations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une Chambre{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Ajouter une Chambre</h1>
+        <a href="{{ path('admin_chambre_index') }}" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+            <i class="fas fa-arrow-left fa-sm text-white-50"></i> Retour à la liste
+        </a>
+    </div>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow mb-4 border-left-primary">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Détails de la chambre</h6>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label class="font-weight-bold">Nom</label>
+                                {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'ex: Suite Océan'}}) }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="font-weight-bold">Type</label>
+                                {{ form_widget(form.type, {'attr': {'class': 'form-control', 'placeholder': 'Simple, Double...'}}) }}
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label class="font-weight-bold">Prix (€)</label>
+                                {{ form_widget(form.prix, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="font-weight-bold">Disponibilité</label>
+                                <div class="custom-control custom-switch mt-2">
+                                    {{ form_widget(form.disponibilite, {'attr': {'class': 'custom-control-input'}}) }}
+                                    <label class="custom-control-label" for="{{ form.disponibilite.vars.id }}">Disponible immédiatement</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">Description</label>
+                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': '3'}}) }}
+                        </div>
+
+                        <div class="form-group border p-3 rounded bg-light">
+                            <label class="font-weight-bold text-primary"><i class="fas fa-images mr-1"></i> Images (multiples)</label>
+                            {{ form_widget(form.imageFiles, {'attr': {'class': 'form-control-file'}}) }}
+                            <small class="text-muted">Formats acceptés : JPG, PNG, WEBP (Max 5Mo)</small>
+                        </div>
+
+                        <hr>
+
+                        <button type="submit" class="btn btn-primary btn-icon-split btn-lg mt-3">
+                            <span class="icon text-white-50">
+                                <i class="fas fa-plus"></i>
+                            </span>
+                            <span class="text">Créer cette chambre</span>
+                        </button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-secondary">Aide à la création</h6>
+                </div>
+                <div class="card-body">
+                    <p>Pour ajouter une chambre :</p>
+                    <ul class="small">
+                        <li>Donnez-lui un <strong>nom unique</strong>.</li>
+                        <li>Précisez le <strong>prix</strong> par nuitée.</li>
+                        <li>N'oubliez pas d'ajouter des <strong>photos</strong> pour attirer les clients.</li>
+                    </ul>
+                    <div class="text-center">
+                        <i class="fas fa-bed fa-3x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

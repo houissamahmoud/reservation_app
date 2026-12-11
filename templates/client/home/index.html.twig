@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Chambres - Réservations Pro{% endblock %}
+
+{% block body %}
+    <div class="container-fluid px-4">
+        <h1 class="mt-4">Bienvenue chez Réservations Pro</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item active">Découvrez nos chambres d'exception</li>
+        </ol>
+
+        <!-- Search Bar -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form method="get" action="{{ path('app_home') }}" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label small font-weight-bold">Rechercher</label>
+                        <input type="text" name="search" class="form-control" placeholder="Nom ou description..." value="{{ search }}">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small font-weight-bold">Type</label>
+                        <select name="type" class="form-control">
+                            <option value="">Tous</option>
+                            <option value="simple" {{ type == 'simple' ? 'selected' : '' }}>Simple</option>
+                            <option value="double" {{ type == 'double' ? 'selected' : '' }}>Double</option>
+                            <option value="suite" {{ type == 'suite' ? 'selected' : '' }}>Suite</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small font-weight-bold">Prix min</label>
+                        <input type="number" name="minPrice" class="form-control" value="{{ minPrice }}">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small font-weight-bold">Prix max</label>
+                        <input type="number" name="maxPrice" class="form-control" value="{{ maxPrice }}">
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary px-4"><i class="fas fa-search mr-1"></i> Rechercher</button>
+                        <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">Reset</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rooms Grid -->
+        <div class="row">
+            {% for chambre in chambres %}
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow border-0 overflow-hidden">
+                        {% if chambre.images|length > 0 %}
+                            <img src="{{ asset('uploads/chambres/' ~ chambre.images[0].url) }}" class="card-img-top" alt="{{ chambre.nom }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-light text-center py-5" style="height: 200px;">
+                                <i class="fas fa-image fa-3x text-gray-300"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title font-weight-bold mb-0">{{ chambre.nom }}</h5>
+                                <span class="badge badge-primary px-2 py-1">{{ chambre.prix }} €/nuit</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">
+                                {{ chambre.description|length > 100 ? chambre.description|slice(0, 100) ~ '...' : chambre.description }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge badge-light border text-muted text-uppercase small">{{ chambre.type }}</span>
+                                {% if chambre.disponibilite %}
+                                    <span class="text-success small"><i class="fas fa-check-circle mr-1"></i>Disponible</span>
+                                {% else %}
+                                    <span class="text-danger small"><i class="fas fa-times-circle mr-1"></i>Occupée</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3">
+                            <a href="{{ path('app_chambre_show', {'id': chambre.id}) }}" class="btn btn-outline-primary btn-block">Voir les détails</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-search fa-3x text-gray-300 mb-3"></i>
+                    <p class="text-muted">Aucune chambre ne correspond à vos critères.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Réservations{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Toutes les Réservations</h1>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success mt-2">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger mt-2">{{ message }}</div>
+    {% endfor %}
+
+    <!-- Filter Form -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" action="{{ path('admin_reservation_index') }}" class="form-inline">
+                <div class="form-group mr-3 mb-2">
+                    <input type="text" name="search" class="form-control" placeholder="Utilisateur ou Chambre..." value="{{ search }}">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <select name="statut" class="form-control">
+                        <option value="">Tous les statuts</option>
+                        <option value="En attente" {{ statut == 'En attente' ? 'selected' : '' }}>En attente</option>
+                        <option value="Acceptée" {{ statut == 'Acceptée' ? 'selected' : '' }}>Acceptée</option>
+                        <option value="Refusée" {{ statut == 'Refusée' ? 'selected' : '' }}>Refusée</option>
+                    </select>
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <label class="mr-2">Du</label>
+                    <input type="date" name="startDate" class="form-control" value="{{ startDate }}">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <label class="mr-2">Au</label>
+                    <input type="date" name="endDate" class="form-control" value="{{ endDate }}">
+                </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                    <i class="fas fa-search"></i> Filtrer
+                </button>
+                <a href="{{ path('admin_reservation_index') }}" class="btn btn-secondary mb-2 ml-2">Réinitialiser</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Liste complète</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Chambre</th>
+                            <th>Utilisateur</th>
+                            <th>Date de début</th>
+                            <th>Date de fin</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>{{ reservation.id }}</td>
+                            <td>
+                                {% if reservation.chambre %}
+                                    <span class="font-weight-bold">{{ reservation.chambre.nom }}</span>
+                                {% else %}
+                                    <span class="text-danger small font-italic">Chambre supprimée</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="text-xs font-weight-bold">{{ reservation.user.nom }} {{ reservation.user.prenom }}</span><br>
+                                <small class="text-muted">{{ reservation.user.email }}</small>
+                            </td>
+                            <td>{{ reservation.dateDebut ? reservation.dateDebut|date('d/m/Y H:i') : '' }}</td>
+                            <td>{{ reservation.dateFin ? reservation.dateFin|date('d/m/Y H:i') : '' }}</td>
+                            <td>
+                                {% if reservation.statut == 'Acceptée' %}
+                                    <span class="badge badge-success px-3 py-2"><i class="fas fa-check-circle mr-1"></i>{{ reservation.statut }}</span>
+                                {% elseif reservation.statut == 'Refusée' %}
+                                    <span class="badge badge-danger px-3 py-2"><i class="fas fa-times-circle mr-1"></i>{{ reservation.statut }}</span>
+                                {% else %}
+                                    <span class="badge badge-warning px-3 py-2"><i class="fas fa-clock mr-1"></i>{{ reservation.statut }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    {% if reservation.statut == 'En attente' %}
+                                        <form method="post" action="{{ path('admin_reservation_approve', {'id': reservation.id}) }}" class="mr-1" onsubmit="return confirm('Accepter cette réservation ?');">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('approve' ~ reservation.id) }}">
+                                            <button class="btn btn-sm btn-success" title="Accepter"><i class="fas fa-check"></i></button>
+                                        </form>
+                                        <form method="post" action="{{ path('admin_reservation_reject', {'id': reservation.id}) }}" class="mr-1" onsubmit="return confirm('Refuser cette réservation ?');">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('reject' ~ reservation.id) }}">
+                                            <button class="btn btn-sm btn-warning" title="Refuser"><i class="fas fa-times"></i></button>
+                                        </form>
+                                    {% endif %}
+
+                                    <form method="post" action="{{ path('admin_reservation_delete', {'id': reservation.id}) }}" onsubmit="return confirm('Êtes-vous sûr ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ reservation.id) }}">
+                                        <button class="btn btn-sm btn-danger" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted small italic">Aucune réservation trouvée</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

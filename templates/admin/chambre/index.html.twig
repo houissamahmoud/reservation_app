@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Chambres{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Gestion des Chambres</h1>
+        <a href="{{ path('admin_chambre_new') }}" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Ajouter une Chambre
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success mt-2">{{ message }}</div>
+    {% endfor %}
+
+    <!-- Filter Form -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" action="{{ path('admin_chambre_index') }}" class="form-inline">
+                <div class="form-group mr-3 mb-2">
+                    <input type="text" name="search" class="form-control" placeholder="Rechercher..." value="{{ search }}">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <select name="type" class="form-control">
+                        <option value="">Tous les types</option>
+                        <option value="simple" {{ type == 'simple' ? 'selected' : '' }}>Simple</option>
+                        <option value="double" {{ type == 'double' ? 'selected' : '' }}>Double</option>
+                        <option value="suite" {{ type == 'suite' ? 'selected' : '' }}>Suite</option>
+                    </select>
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <input type="number" name="minPrice" class="form-control" placeholder="Prix min" value="{{ minPrice }}" step="0.01">
+                </div>
+                <div class="form-group mr-3 mb-2">
+                    <input type="number" name="maxPrice" class="form-control" placeholder="Prix max" value="{{ maxPrice }}" step="0.01">
+                </div>
+                <button type="submit" class="btn btn-primary mb-2">
+                    <i class="fas fa-search"></i> Filtrer
+                </button>
+                <a href="{{ path('admin_chambre_index') }}" class="btn btn-secondary mb-2 ml-2">Réinitialiser</a>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Liste des Chambres</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>Prix</th>
+                            <th>Disponibilité</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for chambre in chambres %}
+                        <tr>
+                            <td>{{ chambre.id }}</td>
+                            <td>
+                                {% if chambre.images|length > 0 %}
+                                    <img src="{{ asset('uploads/chambres/' ~ chambre.images[0].url) }}" width="50" class="img-thumbnail" alt="Chambre">
+                                {% else %}
+                                    <span class="text-gray-400">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ chambre.nom }}</td>
+                            <td>{{ chambre.type }}</td>
+                            <td>{{ chambre.prix }} €</td>
+                            <td>
+                                {% if chambre.disponibilite %}
+                                    <span class="badge badge-success">Disponible</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Occupée</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{{ path('admin_chambre_edit', {'id': chambre.id}) }}" class="btn btn-sm btn-info mr-1" title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="post" action="{{ path('admin_chambre_delete', {'id': chambre.id}) }}" onsubmit="return confirm('Êtes-vous sûr ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ chambre.id) }}">
+                                        <button class="btn btn-sm btn-danger" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted small italic">Aucune chambre trouvée</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

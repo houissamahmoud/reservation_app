@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Réservation{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Nouvelle Réservation</h1>
+        <a href="{{ path('client_reservation_index') }}" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+            <i class="fas fa-arrow-left fa-sm text-white-50"></i> Retour à la liste
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Détails de votre réservation</h6>
+                </div>
+                <div class="card-body">
+                    {% if not form.vars.valid %}
+                        <div class="alert alert-danger bg-light text-danger font-weight-bold">
+                            {{ form_errors(form) }}
+                        </div>
+                    {% endif %}
+                    
+                    {{ form_start(form) }}
+                        <div class="form-group">
+                            {{ form_label(form.chambre) }}
+                            {{ form_widget(form.chambre) }}
+                            <div class="text-danger font-weight-bold">{{ form_errors(form.chambre) }}</div>
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.dateDebut) }}
+                            {{ form_widget(form.dateDebut) }}
+                            <div class="text-danger font-weight-bold">{{ form_errors(form.dateDebut) }}</div>
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(form.dateFin) }}
+                            {{ form_widget(form.dateFin) }}
+                            <div class="text-danger font-weight-bold">{{ form_errors(form.dateFin) }}</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-user btn-block mt-4">Confirmer ma réservation</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

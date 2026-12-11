@@ -1,0 +1,67 @@
+﻿[notice] Migrating up to DoctrineMigrations\Version20260329105253
+php : [error] Migration Do
+ctrineMigrations\Version20
+260328160630 failed 
+during Execution. Error: 
+"An exception occurred 
+while executing a query: 
+SQLSTATE[HY000]: General 
+error: 1 table 
+reservation already 
+exists"
+Au caractère Ligne:1 : 1
++ php bin/console doctrine
+:migrations:migrate 
+--no-interaction 2>&1 | O 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: ([  
+  error] Migrati...alre   
+ ady exists":String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+
+In ExceptionConverter.php 
+line 56:
+                          
+  An exception occurred   
+  while executing a quer  
+  y: SQLSTATE[HY000]: Ge  
+  neral error: 1 table r  
+  eservation already exi  
+  sts                     
+                          
+
+In Exception.php line 24:
+                          
+  SQLSTATE[HY000]: Gener  
+  al error: 1 table rese  
+  rvation already exists  
+                          
+
+In Connection.php line 57:
+                          
+  SQLSTATE[HY000]: Gener  
+  al error: 1 table rese  
+  rvation already exists  
+                          
+
+doctrine:migrations:migrat
+e [--write-sql 
+[WRITE-SQL]] [--dry-run] 
+[--query-time] 
+[--allow-no-migration] 
+[--all-or-nothing 
+[ALL-OR-NOTHING]] 
+[--no-all-or-nothing] 
+[--configuration 
+CONFIGURATION] [--em EM] 
+[--conn CONN] [--] 
+[<version>]
+

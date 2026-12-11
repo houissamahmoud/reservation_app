@@ -1,0 +1,147 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ chambre.nom }} - Réservations Pro{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        <a href="{{ path('app_home') }}" class="btn btn-link mb-3 p-0"><i class="fas fa-arrow-left mr-1"></i> Retour à la liste</a>
+        
+        <div class="row">
+            <!-- Room Images & Details -->
+            <div class="col-lg-8">
+                <div class="card shadow border-0 mb-4">
+                    <div id="roomCarousel" class="carousel slide" data-ride="carousel">
+                        <div class="carousel-inner">
+                            {% for image in chambre.images %}
+                                <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+                                    <img src="{{ asset('uploads/chambres/' ~ image.url) }}" class="d-block w-100" alt="Image" style="height: 450px; object-fit: cover;">
+                                </div>
+                            {% else %}
+                                <div class="carousel-item active">
+                                    <div class="bg-light text-center py-5" style="height: 450px;">
+                                        <i class="fas fa-image fa-5x text-gray-300 mt-5"></i>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if chambre.images|length > 1 %}
+                            <a class="carousel-control-prev" href="#roomCarousel" role="button" data-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            </a>
+                            <a class="carousel-control-next" href="#roomCarousel" role="button" data-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="font-weight-bold mb-0">{{ chambre.nom }}</h2>
+                            <span class="h4 text-primary font-weight-bold mb-0">{{ chambre.prix }} € <small class="text-muted">/nuit</small></span>
+                        </div>
+                        <div class="mb-4">
+                            <span class="badge badge-info text-uppercase mr-2">{{ chambre.type }}</span>
+                            {% if chambre.disponibilite %}
+                                <span class="badge badge-success">Disponible</span>
+                            {% else %}
+                                <span class="badge badge-danger">Non disponible</span>
+                            {% endif %}
+                        </div>
+                        <h5 class="font-weight-bold">Description</h5>
+                        <p class="text-muted">{{ chambre.description|nl2br }}</p>
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="card shadow border-0 mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 font-weight-bold">Avis clients ({{ chambre.commentaires|length }})</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for comment in chambre.commentaires %}
+                            <div class="media mb-4">
+                                <div class="avatar-circle mr-3">
+                                    {{ comment.user.nom|first|upper }}
+                                </div>
+                                <div class="media-body">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mt-0 font-weight-bold">{{ comment.user.nom }} {{ comment.user.prenom }}</h6>
+                                        <div class="text-warning">
+                                            {% for i in 1..5 %}
+                                                <i class="fa{{ i <= comment.note ? 's' : 'r' }} fa-star"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <p class="text-muted small mb-1">{{ comment.date|date('d/m/Y') }}</p>
+                                    <p class="mb-0">{{ comment.contenu }}</p>
+                                </div>
+                            </div>
+                            {% if not loop.last %}<hr>{% endif %}
+                        {% else %}
+                            <p class="text-center text-muted">Aucun avis pour le moment.</p>
+                        {% endfor %}
+
+                        {% if is_granted('ROLE_USER') and not is_granted('ROLE_ADMIN') %}
+                            <hr class="my-4">
+                            <h5 class="font-weight-bold mb-3">Laisser un avis</h5>
+                            <form action="{{ path('app_chambre_comment', {'id': chambre.id}) }}" method="post">
+                                <div class="form-group">
+                                    <label>Note</label>
+                                    <select name="note" class="form-control col-md-2" required>
+                                        <option value="5">5/5</option>
+                                        <option value="4">4/5</option>
+                                        <option value="3">3/5</option>
+                                        <option value="2">2/5</option>
+                                        <option value="1">1/5</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Commentaire</label>
+                                    <textarea name="contenu" class="form-control" rows="3" required placeholder="Partagez votre expérience..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Publier</button>
+                            </form>
+                        {% elseif not is_granted('ROLE_USER') %}
+                            <div class="alert alert-info mt-4">
+                                <a href="{{ path('app_login') }}">Connectez-vous</a> pour laisser un avis.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Sidebar -->
+            <div class="col-lg-4">
+                <div class="card shadow border-0 sticky-top" style="top: 20px;">
+                    <div class="card-body p-4">
+                        <h4 class="font-weight-bold mb-4">Réserver cette chambre</h4>
+                        {% if not is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('client_reservation_new', {'chambre': chambre.id}) }}" class="btn btn-primary btn-block btn-lg shadow-sm">
+                                <i class="fas fa-calendar-check mr-2"></i> Réserver maintenant
+                            </a>
+                            <p class="text-center text-muted small mt-3 mb-0">Confirmation instantanée</p>
+                        {% else %}
+                            <div class="alert alert-warning small">
+                                Les administrateurs ne peuvent pas effectuer de réservations clients.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .avatar-circle {
+            width: 45px;
+            height: 45px;
+            background-color: #fd7e14;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+{% endblock %}

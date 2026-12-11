@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Commentaires{% endblock %}
+
+{% block body %}
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Gestion des Commentaires</h1>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success mt-2">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Liste des Commentaires</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Utilisateur</th>
+                            <th>Chambre</th>
+                            <th>Note</th>
+                            <th>Date</th>
+                            <th>Contenu</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for commentaire in commentaires %}
+                        <tr>
+                            <td>{{ commentaire.id }}</td>
+                            <td>{{ commentaire.user.email }}</td>
+                            <td>{{ commentaire.chambre.nom }}</td>
+                            <td>
+                                {% for i in 1..5 %}
+                                    <i class="fa{{ i <= commentaire.note ? 's' : 'r' }} fa-star text-warning"></i>
+                                {% endfor %}
+                            </td>
+                            <td>{{ commentaire.date ? commentaire.date|date('d/m/Y H:i') : '' }}</td>
+                            <td>{{ commentaire.contenu|slice(0, 50) }}...</td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="{{ path('admin_commentaire_show', {'id': commentaire.id}) }}" class="btn btn-sm btn-primary mr-1" title="Consulter">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <form method="post" action="{{ path('admin_commentaire_delete', {'id': commentaire.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce commentaire ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ commentaire.id) }}">
+                                        <button class="btn btn-sm btn-danger" title="Supprimer">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted small italic">Aucun commentaire trouvé</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,116 @@
+<!-- Sidebar -->
+<ul class="navbar-nav bg-gradient-orange sidebar sidebar-dark accordion" id="accordionSidebar">
+
+    <!-- Sidebar - Brand -->
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ path('app_home') }}">
+        <div class="sidebar-brand-icon rotate-n-15">
+            <i class="fas fa-hotel"></i>
+        </div>
+        <div class="sidebar-brand-text mx-3">Réservations <sup>Pro</sup></div>
+    </a>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider my-0">
+
+    <!-- Nav Item - Home -->
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('app_home') }}">
+            <i class="fas fa-fw fa-bed"></i>
+            <span>Nos Chambres</span></a>
+    </li>
+
+    <!-- Nav Item - Mes Réservations -->
+    {% if is_granted('ROLE_USER') and not is_granted('ROLE_ADMIN') %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ path('client_reservation_index') }}">
+            <i class="fas fa-fw fa-calendar-check"></i>
+            <span>Mes Réservations</span></a>
+    </li>
+    {% endif %}
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Administration
+        </div>
+
+        <!-- Nav Item - Dashboard -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('admin_dashboard') }}">
+                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <span>Dashboard Admin</span></a>
+        </li>
+
+        <!-- Nav Item - Gestion Réservations -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('admin_reservation_index') }}">
+                <i class="fas fa-fw fa-calendar-alt"></i>
+                <span>Gestion réservations</span></a>
+        </li>
+
+        <!-- Nav Item - Gestion client -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseClient"
+                aria-expanded="true" aria-controls="collapseClient">
+                <i class="fas fa-fw fa-users"></i>
+                <span>Gestion clients</span>
+            </a>
+            <div id="collapseClient" class="collapse" aria-labelledby="headingClient" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ path('admin_user_index', {'role': 'client'}) }}">Liste clients</a>
+                    <a class="collapse-item" href="{{ path('admin_user_new') }}">Ajouter client</a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Nav Item - Gestion chambre -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseChambre"
+                aria-expanded="true" aria-controls="collapseChambre">
+                <i class="fas fa-fw fa-bed"></i>
+                <span>Gestion chambres</span>
+            </a>
+            <div id="collapseChambre" class="collapse" aria-labelledby="headingChambre" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ path('admin_chambre_index') }}">Liste chambres</a>
+                    <a class="collapse-item" href="{{ path('admin_chambre_new') }}">Ajouter chambre</a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Nav Item - Gestion utilisateur -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUser"
+                aria-expanded="true" aria-controls="collapseUser">
+                <i class="fas fa-fw fa-user-cog"></i>
+                <span>Gestion utilisateurs</span>
+            </a>
+            <div id="collapseUser" class="collapse" aria-labelledby="headingUser" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ path('admin_user_index') }}">Liste utilisateurs</a>
+                    <a class="collapse-item" href="{{ path('admin_user_new') }}">Ajouter utilisateur</a>
+                </div>
+            </div>
+        </li>
+
+        <!-- Nav Item - Gestion commentaires -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('admin_commentaire_index') }}">
+                <i class="fas fa-fw fa-comments"></i>
+                <span>Gestion commentaires</span></a>
+        </li>
+    {% endif %}
+
+    <!-- Divider -->
+    <hr class="sidebar-divider d-none d-md-block">
+
+    <!-- Sidebar Toggler (Sidebar) -->
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    </div>
+
+</ul>
+<!-- End of Sidebar -->
